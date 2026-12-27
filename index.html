@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#e85a13" />
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="POS Restaurante">
+  <title>POS – Restaurante Familiar</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/modals.css">
+  <link rel="stylesheet" href="css/sales.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/calculator.css">
+  <link rel="stylesheet" href="css/mobile.css">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/bonito.css">
+</head>
+
+<body>
+  <div class="container">
+
+    <div class="header">
+      <div class="brand"><span class="logo">🍽</span> Restaurante Familiar</div>
+      <div class="hdr-actions">
+        <button id="btnInstall" aria-label="Instalar app" class="config-btn" style="display:none">📲<span class="t"> Instalar</span></button>
+        <button id="btnMenuEditor" aria-label="Productos y precios" class="config-btn">✏️<span class="t"> Productos</span></button>
+        <button id="btnConfig" aria-label="Ajustes" class="config-btn" aria-expanded="false">⚙<span class="t"> Ajustes</span></button>
+      </div>
+    </div>
+
+    <nav class="tabs" id="mainNav" aria-label="Secciones">
+      <button data-go="vender"><span class="ico">🛎</span>Vender</button>
+      <button data-go="comandas"><span class="ico">🧾</span>Comandas</button>
+      <button data-go="compras"><span class="ico">📦</span>Compras y gastos</button>
+      <button data-go="resumen"><span class="ico">📊</span>Resumen</button>
+    </nav>
+
+    <small id="syncState"></small>
+
+    <!-- filtros -->
+    <div class="panel" data-v="vender">
+      <div class="controls">
+        <input id="search" placeholder="Buscar producto..." />
+        <select id="filtrocategoria">
+          <option value="">Todas</option>
+        </select>
+        <select id="metrica">
+          <option value="precio">Ordenar por precio</option>
+          <option value="nombre">Ordenar por nombre</option>
+        </select>
+        <button id="btnRefrescar" class="btn sec">Actualizar</button>
+      </div>
+    </div>
+
+    <!-- DASHBOARD -->
+    <div class="section" id="dashboardSection" data-v="resumen">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px">
+        <h3 style="margin:0">Dashboard de Ventas</h3>
+        <button onclick="toggleDashboard()" class="btn sec">Ver/Ocultar Gráficos</button>
+      </div>
+
+      <div class="dashboard-grid">
+        <div class="stat-card">
+          <div class="label">Total Hoy</div>
+          <div id="statToday" class="value">Bs 0.00</div>
+          <div class="trend up">Hoy</div>
+        </div>
+        <div class="stat-card">
+          <div class="label">Ventas Hoy</div>
+          <div id="statCount" class="value">0</div>
+          <div class="trend up" style="background:#e0f2fe; color:#075985">Transacciones</div>
+        </div>
+        <div class="stat-card">
+          <div class="label">Producto Estrella</div>
+          <div id="statTopProd" class="value">-</div>
+          <div class="trend up" style="background:#fef3c7; color:#92400e">Más vendido</div>
+        </div>
+      </div>
+
+      <div id="dashboardCharts" style="display:block">
+        <div class="charts-grid">
+          <div class="chart-container">
+            <h4 style="margin-top:0">Ventas por Categoría</h4>
+            <canvas id="chartCategories"></canvas>
+          </div>
+          <div class="chart-container">
+            <h4 style="margin-top:0">Ventas (Últimos 7 días)</h4>
+            <canvas id="chartHistory"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CALCULADORA RÁPIDA -->
+    <div class="panel calc-panel" data-v="vender">
+      <div style="display:flex; justify-content:space-between; align-items:center">
+        <div>
+          <h4 style="margin:0">Calculadora de Cambio</h4>
+          <small style="opacity:0.8">Calcula rápido el vuelto para el cliente</small>
+        </div>
+        <button onclick="openCalculator()" class="btn" style="background:rgba(255,255,255,0.2)">Abrir
+          Calculadora</button>
+      </div>
+    </div>
+
+    <!-- productos -->
+    <div id="grid" class="grid" data-v="vender"></div>
+
+    <!-- registro rapido -->
+    <div class="section" data-v="vender">
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+        <select id="quickSelect"
+          style="flex:1 1 200px;min-width:0;padding:9px;border-radius:8px;border:1px solid #e6e9ee"></select>
+        <input id="quickQty" type="number" value="1" min="1"
+          style="width:100px;padding:8px;border-radius:8px;border:1px solid #e6e9ee" />
+        
+        <button id="quickSell" class="btn">Vender</button>
+        
+      </div>
+    </div>
+
+    <!-- reporte -->
+    <div class="section" data-v="resumen">
+      <h3 style="margin:0 0 8px 0">Reporte</h3>
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <select id="selectDias" style="padding:8px;border-radius:8px;border:1px solid #e6e9ee">
+          <option value="7">Últimos 7 días</option>
+          <option value="30">Últimos 30 días</option>
+        </select>
+        <div id="reportInfo" style="font-weight:700;color:var(--accent)"></div>
+      </div>
+      <div id="reportTable" style="margin-top:12px"></div>
+    </div>
+
+    <!-- COMANDAS ABIERTAS -->
+    <div class="section" id="ordersSection" data-v="comandas">
+      <h3 style="margin:0 0 8px 0">Comandas abiertas</h3>
+
+      <div style="display:flex;gap:8px;align-items:center;margin-bottom:8px">
+        <input id="newOrderName" placeholder="Nombre o Mesa (ej: Mesa 4)"
+          style="padding:8px;border-radius:8px;border:1px solid #e6e9ee" />
+        <button id="createOrderBtn" class="btn">Crear comanda</button>
+        <button id="clearOrdersLocal" class="btn sec">Borrar todas las comandas</button>
+        <small style="color:#666;margin-left:8px">Las comandas se comparten con todo el equipo.</small>
+      </div>
+
+      <div id="ordersList" style="min-height:40px"></div>
+    </div>
+    <!-- FIN COMANDAS ABIERTAS -->
+
+    <!-- ÚLTIMAS VENTAS -->
+    <div class="section" data-v="comandas">
+      <h3 style="margin:0 0 8px 0">Últimas ventas</h3>
+      <div id="lastSales" style="min-height:40px;color:#333"></div>
+      <div style="margin-top:10px">
+        <button id="undoLast" class="btn sec">Deshacer última venta</button>
+        <small style="margin-left:8px;color:#666">Deshace la venta más reciente (anula y guarda registro de
+          anulación)</small>
+      </div>
+    </div>
+
+    <!-- COMPRAS Y GASTOS -->
+    <div class="section" id="comprasSection" data-v="compras">
+      <div class="sec-head">
+        <div>
+          <h3>Compras y gastos</h3>
+          <small>Lo que inviertes en el restaurante</small>
+        </div>
+        <div class="sec-actions">
+          <button id="expCsv" class="btn sec">Exportar CSV</button>
+          <button type="button" class="btn sec" onclick="openCierre()">🧾 Cierre del día</button>
+        <button id="expNew" class="btn">＋ Nueva compra o gasto</button>
+        </div>
+      </div>
+      <div class="balance">
+        <div><div class="lbl">Ventas</div><div class="amt" id="balVentas">Bs 0.00</div></div>
+        <div><div class="lbl">Compras y gastos</div><div class="amt" id="balGastos">Bs 0.00</div></div>
+        <div class="gan"><div class="lbl">Ganancia</div><div class="amt" id="balGanancia">Bs 0.00</div></div>
+      </div>
+      <div class="bal-detail" id="balDetalle"></div>
+      <div class="chart-container" style="max-width:420px;margin:0 auto 12px">
+        <h4 style="margin-top:0">En qué se gasta</h4>
+        <canvas id="chartGastos"></canvas>
+        <small id="chartGastosVacio">Sin gastos en este periodo.</small>
+      </div>
+      <div class="exp-filters">
+        <div class="chips" id="expPeriods">
+          <button data-p="hoy">Hoy</button><button data-p="7">7 días</button><button data-p="mes" class="on">Este mes</button><button data-p="todo">Todo</button>
+        </div>
+        <select id="expTipo" aria-label="Filtrar por tipo">
+          <option value="">Todos los tipos</option><option>Productos</option><option>Insumos</option><option>Gasto</option>
+        </select>
+        <input id="expSearch" type="search" placeholder="Buscar por detalle o nota">
+      </div>
+      <table class="tbl">
+        <thead><tr><th>Fecha</th><th>Tipo</th><th>Detalle</th><th>Medio de pago</th><th class="num">Total</th><th></th></tr></thead>
+        <tbody id="expBody"></tbody>
+      </table>
+    </div>
+
+    <!-- panel de configuración (oculto por defecto) -->
+    <div id="configPanel" class="section" style="display:none;margin-top:18px">
+      <h3 style="margin-top:0">Configuración API</h3>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <input id="apiUrl" placeholder="Pega tu URL Apps Script (Web app) - termina en /exec"
+          style="flex:1;padding:9px;border-radius:8px;border:1px solid #e6e9ee" />
+        <button id="guardarApi" class="btn">Guardar</button>
+        <button id="probarApi" class="btn sec">Probar</button>
+        <button id="importarMenu" class="btn sec">Importar menú de la API</button>
+      </div>
+      <h4 style="margin:16px 0 8px">Respaldo de datos</h4>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <button id="exportBackup" class="btn sec">Descargar respaldo</button>
+        <label class="btn sec" style="cursor:pointer">Restaurar respaldo<input id="importBackup" type="file" accept=".json" hidden></label>
+        <button id="exportCsv" class="btn sec">Exportar ventas (CSV)</button>
+      </div>
+      <div style="margin-top:8px;color:var(--muted);font-size:13px">La URL se guarda en este navegador (localStorage).
+        Si cambias de equipo pega la URL de nuevo.</div>
+    </div>
+
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <!-- Modal QR -->
+  <div id="qrModal" class="confirm-modal" aria-hidden="true" role="dialog">
+    <div class="confirm-card" style="text-align:center;width:min(380px,94vw)">
+      <div style="font-weight:800;font-size:18px">📱 Pagar por QR</div>
+      <div id="qrMonto" style="margin:8px 0;font-weight:800;font-size:20px;color:var(--accent)"></div>
+      <img src="assets/img/qr_pago.png" alt="QR Banco Unión" style="width:100%;max-height:60vh;object-fit:contain;border-radius:10px">
+      <button id="qrClose" class="btn" style="margin-top:12px;width:100%">Cerrar</button>
+    </div>
+  </div>
+
+  <!-- Nueva compra o gasto -->
+  <div id="expModal" class="confirm-modal" aria-hidden="true" role="dialog" aria-label="Nueva compra o gasto">
+    <div class="confirm-card exp-card">
+      <div class="exp-title">Nueva compra o gasto</div>
+      <div class="seg" id="expTabs">
+        <button data-tab="Productos" class="on">Productos</button><button data-tab="Insumos">Insumos</button><button data-tab="Gasto">Gasto</button>
+      </div>
+      <datalist id="expNames"></datalist>
+      <div class="fld"><label id="lblNombre" for="expNombre">Nombre del producto</label><input id="expNombre" list="expNames" autocomplete="off"></div>
+      <div class="fld" id="rowCat"><label for="expCat">Categoría</label><select id="expCat"></select></div>
+      <div class="fld-row">
+        <div class="fld" id="rowQty"><label for="expCant">Cantidad</label><input id="expCant" type="number" min="0" step="any" inputmode="decimal"></div>
+        <div class="fld"><label for="expTotal">Costo total (Bs)</label><input id="expTotal" type="number" min="0" step="0.01" inputmode="decimal"></div>
+      </div>
+      <div class="fld-row">
+        <div class="fld"><label for="expFecha">Fecha</label><input id="expFecha" type="date"></div>
+      </div>
+      <div class="fld"><label for="expNota">Nota (opcional)</label><input id="expNota" autocomplete="off"></div>
+      <div class="exp-foot">
+        <small id="expCount"></small>
+        <div><button id="expDone" class="btn sec">Listo</button> <button id="expAdd" class="btn">Agregar</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Editor de productos -->
+  <div id="menuEditorModal" class="confirm-modal" aria-hidden="true" role="dialog">
+    <div class="confirm-card ed-card">
+      <div style="font-weight:800;margin-bottom:4px">✏️ Productos y precios</div>
+      <small style="color:#666">Los cambios de precio no afectan comandas ya abiertas.</small>
+      <datalist id="catList"></datalist>
+      <div id="menuEditorList" style="margin-top:12px"></div>
+      <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;justify-content:space-between">
+        <div style="display:flex;gap:8px"><button id="menuAddRow" class="btn sec">+ Agregar producto</button><button id="menuReset" class="btn sec">Menú original</button></div>
+        <div style="display:flex;gap:8px"><button id="menuEditorCancel" class="btn sec">Cancelar</button><button id="menuEditorSave" class="btn">Guardar</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirm modal -->
+  <div id="confirmModal" class="confirm-modal" aria-hidden="true" role="dialog">
+    <div class="confirm-card" role="document">
+      <div style="font-weight:800" id="confirmProd">Confirmar venta</div>
+      <div style="margin-top:6px;color:#666" id="confirmPrice"></div>
+
+      <div class="confirm-row" style="margin-top:12px">
+        <div>
+          <label>Cantidad</label>
+          <input id="confirmQty" type="number" min="1" value="1">
+        </div>
+        <div style="flex:1">
+          
+        </div>
+      </div>
+
+      <div style="display:flex;gap:8px;margin-top:14px;justify-content:flex-end">
+        <button id="confirmCancel" class="btn sec">Cancelar</button>
+        <button id="confirmBtn" class="btn">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Añadir a comanda -->
+  <div id="orderAddModal" class="confirm-modal" aria-hidden="true" role="dialog">
+    <div class="confirm-card" role="document">
+      <div style="font-weight:800" id="orderAddProd">Añadir a comanda</div>
+      <div style="margin-top:6px;color:#666" id="orderAddPrice"></div>
+
+      <div class="confirm-row" style="margin-top:12px">
+        <div>
+          <label>Cantidad</label>
+          <input id="orderAddQty" type="number" min="1" value="1">
+        </div>
+        <div style="flex:1">
+          <label>Agregar a comanda</label>
+          <select id="orderAddSelect" style="width:100%"></select>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:8px;margin-top:14px;justify-content:flex-end">
+        <button id="orderAddCancel" class="btn sec">Cancelar</button>
+        <button id="orderAddConfirm" class="btn">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de resultado -->
+  <div id="resultModal" class="result-modal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="result-card" role="document">
+      <div id="resultIcon" class="result-icon success" aria-hidden="true">
+        <!-- SVG por defecto (éxito) -->
+        <svg class="check-svg" width="36" height="36" viewBox="0 0 24 24" fill="none"
+          xmlns="http://www.w3.org/2000/svg">
+          <circle cx="12" cy="12" r="11" stroke="rgba(255,255,255,0.14)" stroke-width="2" fill="transparent" />
+          <path d="M6 12.2l3.2 3.2L18 7" stroke="#fff" stroke-width="2.2" fill="none" />
+        </svg>
+      </div>
+
+      <div class="result-body">
+        <div id="resultTitle" class="result-title">¡Hecho!</div>
+        <div id="resultText" class="result-text">Venta registrada correctamente.</div>
+      </div>
+
+      <button id="resultClose" class="result-close" aria-label="Cerrar">Cerrar</button>
+    </div>
+  </div>
+
+  <!-- Modal Calculadora -->
+  <div id="calcModal" class="confirm-modal" aria-hidden="true" role="dialog">
+    <div class="confirm-card" style="width: min(320px, 92vw);">
+      <div style="font-weight:800; margin-bottom: 12px;">📊 Calculadora de Cambio</div>
+      <div class="calc-container">
+        <div id="calcDisplay" class="calc-display">0</div>
+        <div class="calc-grid">
+          <button class="calc-btn" onclick="calcInput('7')">7</button>
+          <button class="calc-btn" onclick="calcInput('8')">8</button>
+          <button class="calc-btn" onclick="calcInput('9')">9</button>
+          <button class="calc-btn op" onclick="calcInput('/')">/</button>
+
+          <button class="calc-btn" onclick="calcInput('4')">4</button>
+          <button class="calc-btn" onclick="calcInput('5')">5</button>
+          <button class="calc-btn" onclick="calcInput('6')">6</button>
+          <button class="calc-btn op" onclick="calcInput('*')">*</button>
+
+          <button class="calc-btn" onclick="calcInput('1')">1</button>
+          <button class="calc-btn" onclick="calcInput('2')">2</button>
+          <button class="calc-btn" onclick="calcInput('3')">3</button>
+          <button class="calc-btn op" onclick="calcInput('-')">-</button>
+
+          <button class="calc-btn" onclick="calcInput('0')">0</button>
+          <button class="calc-btn" onclick="calcInput('.')">.</button>
+          <button class="calc-btn action" onclick="calcClear()">C</button>
+          <button class="calc-btn op" onclick="calcInput('+')">+</button>
+
+          <button class="calc-btn action" style="grid-column: span 4;" onclick="calcEqual()">Calcular Cambio
+            (Vuelto)</button>
+        </div>
+        <div id="calcResult"
+          style="margin-top: 10px; font-weight: 700; color: var(--accent); text-align: center; font-size: 18px;"></div>
+      </div>
+      <div style="display:flex; gap:8px; margin-top:14px; justify-content:flex-end">
+        <button onclick="closeCalculator()" class="btn sec">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/menu.js"></script>
+  <script src="js/sales.js"></script>
+  <script src="js/report.js"></script>
+  <script src="js/orders.js"></script>
+  <script src="js/calculator.js"></script>
+  <script src="js/qr.js"></script>
+  <script src="js/admin.js"></script>
+  <script src="js/backup.js"></script>
+  <script src="js/expenses.js"></script>
+  <script src="js/aviso.js"></script>
+  <script src="js/sync.js"></script>
+  <script src="js/cierre.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/pwa.js"></script>
+  <script src="js/main.js"></script>
+  <div class="fab">
+    <button onclick="showQR(0)">📱 QR</button>
+    <button onclick="openCalculator()">🧮 Calculadora</button>
+    <button id="chatOpen">💬 Chat <b id="chatNew"></b></button>
+  </div>
+  <aside id="chat" class="chat is-hidden" aria-label="Chat del equipo">
+    <header><strong>Chat del equipo</strong> <small id="chatState">Sin conectar</small>
+      <button id="chatCfg" class="btn sec">⚙</button><button id="chatClose" class="btn sec">✕</button></header>
+    <div id="chatSetup">
+      <input id="chatName" placeholder="Tu nombre">
+      <button id="chatSave">Conectar</button>
+    </div>
+    <div id="chatList"></div>
+    <div class="send"><input id="chatText" placeholder="Escribe un mensaje" maxlength="500"><button id="chatSend">Enviar</button></div>
+  </aside>
+  <script src="js/chat.js"></script>
+  <script src="js/photo.js"></script>
+</body>
+
+</html>

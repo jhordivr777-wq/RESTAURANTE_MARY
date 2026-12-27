@@ -1,0 +1,26 @@
+{
+  "name": "POS – Restaurante Familiar",
+  "short_name": "POS Restaurante",
+  "description": "Punto de venta para el restaurante: comandas, ventas, QR y reportes.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#e85a13",
+  "background_color": "#fff7f0",
+  "lang": "es",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+/* Adaptación a celular y tablet (debe cargarse al final) */
+
+/* ---- Ajustes generales de pantalla táctil ---- */
+html { -webkit-text-size-adjust: 100%; }
+body { overflow-x: hidden; -webkit-tap-highlight-color: transparent; }
+button, .btn, select, input { touch-action: manipulation; }
+
+/* Gráficos: nunca más anchos que la pantalla */
+.charts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr));
+  gap: 16px;
+}
+.chart-container canvas { max-width: 100%; }
+
+/* Cualquier fila con estilo en línea "display:flex" puede saltar de línea */
+@media (max-width: 720px) {
+  [style*="display:flex"] { flex-wrap: wrap; }
+}
+
+/* ---- Celular ---- */
+@media (max-width: 720px) {
+  .container {
+    margin: 8px auto;
+    padding: 0 max(10px, env(safe-area-inset-left)) env(safe-area-inset-bottom) max(10px, env(safe-area-inset-right));
+  }
+
+  .header { flex-wrap: wrap; gap: 8px; }
+  .brand { font-size: 18px; }
+
+  /* 16px evita que iPhone haga zoom al tocar un campo; 44px es el tamaño táctil cómodo */
+  input, select, button, .btn { font-size: 16px; min-height: 44px; }
+  .controls > * { flex: 1 1 140px; min-width: 0; }
+  .controls #search { flex-basis: 100%; }
+
+  .panel, .section { padding: 12px; margin-bottom: 12px; margin-top: 12px; }
+
+  /* Productos: 2 columnas, tarjeta compacta */
+  .grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .card { padding: 8px; gap: 6px; }
+  .card img { height: 96px; }
+  .card .row { flex-direction: column; align-items: stretch; }
+  .card .row input[type="number"] { width: 100%; box-sizing: border-box; }
+  .card .row button { width: 100%; font-size: 14px; }
+
+  /* Dashboard */
+  .dashboard-grid { grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; }
+  .stat-card { padding: 12px; }
+  .chart-container { padding: 12px; }
+
+  /* Formularios en línea: los campos ocupan el ancho disponible */
+  #quickSelect, #quickQty, #quickPago, #quickSell,
+  #newOrderName, #selectDias { flex: 1 1 100%; width: 100%; box-sizing: border-box; }
+  #apiUrl { flex: 1 1 100%; }
+
+  /* Últimas ventas */
+  .last-sale { flex-wrap: wrap; gap: 4px; }
+  .last-sale small { width: auto; }
+
+  /* Modales: caben en pantalla y se pueden desplazar */
+  .confirm-modal, .result-modal { padding: 12px; box-sizing: border-box; }
+  .confirm-card { width: 100%; max-width: 420px; max-height: 92vh; overflow-y: auto; box-sizing: border-box; }
+  .confirm-row { flex-wrap: wrap; }
+  .confirm-card input[type="number"] { width: 100%; box-sizing: border-box; }
+  .result-card { min-width: 0; width: 100%; max-width: 420px; box-sizing: border-box; }
+
+  /* Calculadora: botones grandes */
+  .calc-btn { padding: 18px 0; font-size: 20px; }
+
+  /* Aviso (toast) a todo el ancho, sobre la barra del sistema */
+  .toast {
+    left: 12px; right: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    text-align: center;
+  }
+}
+
+/* Teléfonos muy angostos */
+@media (max-width: 360px) {
+  .card img { height: 80px; }
+  .brand { font-size: 16px; }
+}

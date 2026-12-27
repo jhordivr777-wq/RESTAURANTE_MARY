@@ -1,0 +1,36 @@
+/* Acabado visual: se carga al final */
+:root { --sombra: 0 6px 20px rgba(20, 8, 28, .16); }
+
+.header { background: linear-gradient(120deg, #2b1637, #4a1f4f); box-shadow: 0 0 0 100vmax #3a1a43, var(--sombra); }
+.brand .logo { box-shadow: 0 3px 10px rgba(244, 185, 66, .45); }
+
+.panel, .section, .chart-container, .stat-card { background: rgba(255, 255, 255, .96); border: 0; border-radius: 20px; box-shadow: var(--sombra); }
+
+button, .btn { border: 0; border-radius: 14px; min-height: 44px; background: linear-gradient(180deg, #ee6418, #cf430a); color: #fff; box-shadow: 0 3px 0 #9d3206, 0 6px 12px rgba(157, 50, 6, .22); }
+button:hover, .btn:hover { background: linear-gradient(180deg, #f4731f, #d9480f); }
+button:active, .btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #9d3206; }
+.btn.sec, .btn.sec:hover, .chips button, .seg button { background: #fff; color: var(--ink); border: 1.5px solid var(--line); box-shadow: 0 2px 0 var(--line); }
+.chips button.on, .seg button.on { background: var(--ink); border-color: var(--ink); color: #fff; }
+button:disabled { opacity: .55; }
+.config-btn, .config-btn:hover { background: rgba(255, 255, 255, .14); box-shadow: none; }
+input, select { min-height: 44px; }
+input[type=range] { accent-color: var(--aji); }
+input:focus, select:focus { border-color: var(--aji); box-shadow: 0 0 0 3px var(--accent-light); }
+
+.tabs button, .tabs button:hover { background: #fff; color: var(--ink); box-shadow: var(--sombra); }
+.tabs button.on { background: linear-gradient(180deg, #ffd06b, #f4b942); }
+
+.card { border: 0; border-radius: 20px; box-shadow: var(--sombra); transition: transform .15s; }
+@media (hover: hover) { .card:hover { transform: translateY(-4px); } }
+.card img { object-fit: cover; width: 100%; }
+
+.confirm-modal.show { backdrop-filter: blur(4px); }
+.confirm-card, .photo > div { border-radius: 24px; box-shadow: 0 20px 60px rgba(0, 0, 0, .35); border-top: 6px solid var(--maiz); }
+.photo { backdrop-filter: blur(4px); }
+.toast { box-shadow: var(--sombra); border-left: 5px solid var(--maiz); }
+
+.fab button, .fab button:hover { border-radius: 99px; background: var(--ink); box-shadow: 0 6px 18px rgba(0, 0, 0, .35); border: 2px solid var(--maiz); white-space: nowrap; }
+.chat { border: 0; border-top: 6px solid var(--maiz); border-radius: 22px; box-shadow: 0 18px 50px rgba(0, 0, 0, .35); }
+.balance { box-shadow: var(--sombra); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+.calc-panel, .panel.calc-panel, .section.calc-panel { background: linear-gradient(120deg, #2b1637, #4a1f4f); color: #fff; }

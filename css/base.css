@@ -1,0 +1,62 @@
+/* Variables, estilos base, contenedor y cabecera */
+
+:root {
+  --accent: #e85a13;
+  --accent-light: rgba(232, 90, 19, 0.1);
+  --muted: #64748b;
+  --card: #ffffff;
+  --bg: #f8fafc;
+  --success: #10b981;
+  --warning: #f59e0b;
+  --info: #0ea5e9;
+  --error: #ef4444;
+}
+
+/* base */
+html,
+body {
+  height: 100%;
+  margin: 0
+}
+
+body {
+  font-family: "Inter", "Segoe UI", Arial, sans-serif;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.88)),
+    url("../assets/img/fondoWEB.avif");
+  background-size: cover;
+  background-position: center;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color: #111;
+}
+
+.container {
+  max-width: 1180px;
+  margin: 28px auto;
+  padding: 0 14px
+}
+
+/* header */
+.header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px
+}
+
+.brand {
+  color: var(--accent);
+  font-weight: 800;
+  font-size: 22px
+}
+
+.config-btn {
+  margin-left: auto;
+  background: #e7eef3;
+  color: #333;
+  border-radius: 10px;
+  padding: 8px 12px;
+  cursor: pointer;
+  border: 0
+}
