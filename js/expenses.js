@@ -115,10 +115,10 @@ $('expPeriods').addEventListener('click', e => {
 });
 $('expTipo').addEventListener('change', renderExpenses);
 $('expSearch').addEventListener('input', renderExpenses);
-$('expBody').addEventListener('click', e => {
+$('expBody').addEventListener('click', async e => {
   const b = e.target.closest('[data-del]'); if (!b) return;
   const x = EXPENSES.find(v => String(v.id) === b.dataset.del);
-  if (x && confirm(`¿Eliminar "${x.nombre}" (${bs(x.total)})?`)) { syncOp({ t: 'g_del', gid: String(x.id) }); toast('Registro eliminado'); }
+  if (x && await confirmar(`¿Eliminar "${x.nombre}" (${bs(x.total)})?`)) { syncOp({ t: 'g_del', gid: String(x.id) }); toast('Registro eliminado'); }
 });
 $('expCsv').addEventListener('click', () => {
   const rows = [['id', 'fecha', 'tipo', 'detalle', 'categoria', 'cantidad', 'total', 'medio_pago', 'nota']];

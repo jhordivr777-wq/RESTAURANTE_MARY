@@ -44,10 +44,16 @@ function renderMenu() {
   <div class="price">Bs ${Number(i.precio).toFixed(2)}</div>
   <div class="row">
     <input id="qty_${i.id}" type="number" value="1" min="1">
-    <button onclick="openAddToOrderModal(${i.id})">Añadir a comanda</button>
+    <button onclick="venderDirecto('${i.id}')">💵 Vender</button>
+    <button class="btn sec" onclick="openAddToOrderModal(${i.id})">＋ A comanda</button>
   </div>
 </div>
   `).join('');
+}
+
+function venderDirecto(id) {
+  const item = MENU.find(x => String(x.id) === String(id));
+  if (item) showConfirmModal(item, Math.max(1, Number($('qty_' + id).value) || 1), 'pagado');
 }
 
 /* ===== SELECTS ===== */

@@ -20,7 +20,7 @@ function renderOrders() {
   <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:4px 0">
     <div style="flex:1">${esc(it.nombre)} x${it.qty}</div>
     <div>Bs ${Number(it.precio * it.qty).toFixed(2)}</div>
-    <div style="margin-left:8px">
+    <div style="margin-left:8px;${o.status === 'open' ? '' : 'display:none'}">
       <button onclick="changeQty('${o.id}','${it.producto_id}', ${Math.max(0, it.qty - 1)})" class="btn sec">-</button>
       <button onclick="changeQty('${o.id}','${it.producto_id}', ${it.qty + 1})" class="btn sec">+</button>
       <button onclick="removeItemFromOrder('${o.id}','${it.producto_id}')" class="btn sec">Quitar</button>
@@ -28,11 +28,11 @@ function renderOrders() {
   </div>
 `).join('');
     return `
-  <div style="border:1px solid #eee;padding:10px;border-radius:10px;margin-bottom:8px;background:#fff">
+  <div style="border:1px solid var(--line);padding:12px;border-radius:12px;margin-bottom:10px;background:#1e1c1a">
     <div style="display:flex;justify-content:space-between;align-items:center">
       <strong>${esc(o.name)}</strong>
       <div>
-        ${o.status === 'open' ? `<strong style="color:var(--bad)">No pagado</strong> <button onclick="showQR(${total})" class="btn sec">📱 QR</button> <button onclick="closeOrderPrompt('${o.id}')" class="btn">Marcar pagado</button>` : `<span style="color:#666">✅ Pagado</span>`}
+        ${o.status === 'open' ? `<strong style="color:var(--bad)">No pagado</strong> <button onclick="editarComanda('${o.id}')" class="btn sec">✏️ Editar / cerrar</button> <button onclick="showQR(${total})" class="btn sec">📱 QR</button> <button onclick="closeOrderPrompt('${o.id}')" class="btn">Marcar pagado</button>` : `<span style="color:var(--ok)">✅ Pagado</span>`}
       </div>
     </div>
     <div style="margin-top:8px">${itemsHtml || '<small>Sin items</small>'}</div>
@@ -68,8 +68,8 @@ function renderOrders() {
   }
 
   if (btnClear) {
-    btnClear.addEventListener('click', () => {
-      if (confirm('¿Seguro que deseas eliminar TODAS las comandas? Se borrarán en todos los celulares.')) {
+    btnClear.addEventListener('click', async () => {
+      if (await confirmar('¿Seguro que deseas eliminar TODAS las comandas? Se borrarán en todos los celulares.')) {
         ORDERS.slice().forEach(o => syncOp({ t: 'c_del', oid: o.id }));
         toast('Comandas locales limpiadas');
       }

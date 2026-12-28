@@ -6,13 +6,14 @@ function prepararAviso() {
   audioAviso ||= new AC();
   if (audioAviso.state !== 'running') audioAviso.resume();
 }
-addEventListener('pointerdown', prepararAviso);
+['pointerup', 'touchend', 'click'].forEach(t => addEventListener(t, prepararAviso, true));
 addEventListener('keydown', prepararAviso);
 
 function aviso(texto) {
   toast(texto);
   if (navigator.userActivation?.hasBeenActive) navigator.vibrate?.([150, 80, 150]);
-  if (!audioAviso || audioAviso.state !== 'running') return;
+  if (!audioAviso) return;
+  if (audioAviso.state !== 'running') { audioAviso.resume().catch(() => { }); return; }
   [880, 1175].forEach((hz, i) => {
     const o = audioAviso.createOscillator(), g = audioAviso.createGain(), t = audioAviso.currentTime + i * 0.18;
     o.frequency.value = hz;
@@ -21,4 +22,9 @@ function aviso(texto) {
     o.connect(g).connect(audioAviso.destination);
     o.start(t); o.stop(t + 0.17);
   });
+}
+
+function probarAviso() {
+  prepararAviso();
+  setTimeout(() => aviso(audioAviso?.state === 'running' ? '🔔 Si no escuchas, sube el volumen multimedia' : 'Este navegador no permite el sonido'), 150);
 }

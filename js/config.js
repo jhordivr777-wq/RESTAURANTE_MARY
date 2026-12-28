@@ -26,8 +26,9 @@ const DEFAULT_MENU = [
 ];
 
 // direcciones anteriores del script: se descartan
-try { if (/AKfycb(wuGRAn0|zJw73Mx)/.test(localStorage.getItem('api_url_rest') || '')) localStorage.removeItem('api_url_rest'); } catch (e) { }
-let API_URL = localStorage.getItem('api_url_rest') || "https://script.google.com/macros/s/AKfycbxuL03WuTqf7Ln8vjLEJQOc8kZW2hPYi37sc1cr-9D5EzqFCmirBlia-Q-BOxPNTXJybw/exec";
+try { if (/AKfycb(wuGRAn0|zJw73Mx|xuL03Wu|xt6VB0j|wx2MYiO|xyGTfbo)/.test(localStorage.getItem('api_url_rest') || '')) localStorage.removeItem('api_url_rest'); } catch (e) { }
+let API_URL = localStorage.getItem('api_url_rest') || "https://script.google.com/macros/s/AKfycbwO61TbCuEeq4xQhlLF5fvlMc65CxeIbYoKwREsOndp7uE0GMTsQgTV0I-r_Ey8c22J/exec";
+API_URL = API_URL.trim().replace(/(\/exec)\w*$/, '$1');
 function loadLocalMenu() {
   try {
     const m = JSON.parse(localStorage.getItem('menu_local'));

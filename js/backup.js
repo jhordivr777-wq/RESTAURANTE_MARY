@@ -17,11 +17,11 @@ $('exportCsv').addEventListener('click', () => {
 $('importBackup').addEventListener('change', e => {
   const f = e.target.files[0]; if (!f) return;
   const rd = new FileReader();
-  rd.onload = () => {
+  rd.onload = async () => {
     try {
       const d = JSON.parse(rd.result);
       if (!Array.isArray(d.menu)) throw new Error('formato');
-      if (!confirm('Esto reemplaza menú, ventas, comandas y compras/gastos actuales. ¿Continuar?')) return;
+      if (!await confirmar('Esto reemplaza menú, ventas, comandas y compras/gastos actuales. ¿Continuar?')) return;
       localStorage.setItem('menu_local', JSON.stringify(d.menu));
       localStorage.setItem('sales_log', JSON.stringify(d.sales || []));
       localStorage.setItem('orders_list', JSON.stringify(d.orders || []));

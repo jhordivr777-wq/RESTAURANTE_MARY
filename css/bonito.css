@@ -34,3 +34,36 @@ input:focus, select:focus { border-color: var(--aji); box-shadow: 0 0 0 3px var(
 .balance { box-shadow: var(--sombra); }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 .calc-panel, .panel.calc-panel, .section.calc-panel { background: linear-gradient(120deg, #2b1637, #4a1f4f); color: #fff; }
+
+/* resumen */
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.fechas { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0; }
+.fechas input { width: 100%; box-sizing: border-box; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-bottom: 12px; }
+.kpi { border-radius: 18px; padding: 14px; color: #fff; box-shadow: var(--sombra); }
+.kpi strong { display: block; font-size: 1.35rem; }
+.k1 { background: linear-gradient(135deg, #e85a13, #b83a05); } .k2 { background: linear-gradient(135deg, #7c3a86, #4a1f4f); }
+.k3 { background: linear-gradient(135deg, #0f9f6e, #056044); } .k4 { background: linear-gradient(135deg, #0b86c4, #075985); }
+.rep-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 12px; margin-bottom: 12px; }
+.rep-grid > div { min-width: 0; padding: 12px; }
+.rep-grid h4 { margin: 0 0 8px; }
+.lienzo { position: relative; height: 240px; }
+#repTop, #repLista { max-height: 360px; overflow-y: auto; }
+.rank, .venta { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 0; }
+.rank { flex-wrap: wrap; }
+.rank i { height: 7px; border-radius: 9px; background: linear-gradient(90deg, #f4b942, #e85a13); flex-basis: 100%; max-width: 100%; }
+.rank strong { margin-left: auto; }
+.rank i { display: block; margin-right: auto; flex: none; }
+.venta { border-bottom: 1px solid var(--line); }
+.venta span { flex: 1; min-width: 0; }
+.venta small { display: block; color: var(--muted); }
+.venta.off span, .venta.off strong { text-decoration: line-through; opacity: .5; }
+.fechas label, .fechas input { min-width: 0; }
+.venta { flex-wrap: wrap; }
+.venta span { flex: 1 1 100%; }
+.venta strong { margin-right: auto; }
+.venta em { color: var(--bad); }
+
+.edit-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; border-bottom: 1px solid var(--line); padding-bottom: 8px; }
+.edit-row b { grid-column: 1 / -1; }
+.edit-row input { width: 100%; min-width: 0; box-sizing: border-box; }

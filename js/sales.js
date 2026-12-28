@@ -43,7 +43,7 @@ function renderLastSales() {
 async function undoLastSale() {
   const last = lastSales.find(v => !v.anulada && !v.voided);
   if (!last) { toast('No hay ventas para deshacer'); return; }
-  if (!confirm(`¿Anular ${last.nombre} x${last.qty} (Bs ${Number(last.total).toFixed(2)})?`)) return;
+  if (!await confirmar(`¿Anular ${last.nombre} x${last.qty} (Bs ${Number(last.total).toFixed(2)})?`)) return;
 
   last.voided = true;
   lastSales.unshift({

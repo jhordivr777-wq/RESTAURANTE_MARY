@@ -15,7 +15,6 @@ $('quickSell').addEventListener('click', async () => {
   showConfirmModal(item, qty, pago);
 });
 
-$('selectDias').addEventListener('change', updateReport);
 
 /* CONFIG toggle */
 $('btnConfig').addEventListener('click', () => {
@@ -27,7 +26,7 @@ $('btnConfig').addEventListener('click', () => {
 
 /* guardar / probar API */
 $('guardarApi').addEventListener('click', () => {
-  const v = $('apiUrl').value.trim();
+  const v = $('apiUrl').value.trim().replace(/(\/exec)\w*$/, '$1');
   if (!v) { toast('Pega la URL de tu Apps Script'); return; }
   API_URL = v;
   localStorage.setItem('api_url_rest', v);
@@ -46,9 +45,9 @@ $('probarApi').addEventListener('click', async () => {
 
 $('undoLast').addEventListener('click', () => { undoLastSale(); });
 
-$('importarMenu').addEventListener('click', () => {
+$('importarMenu').addEventListener('click', async () => {
   if (!API_URL) return toast('Primero guarda la URL de la API');
-  if (confirm('Esto reemplaza tu menú actual por el de la hoja. ¿Continuar?')) loadMenuFromApi();
+  if (await confirmar('Esto reemplaza tu menú actual por el de la hoja. ¿Continuar?')) loadMenuFromApi();
 });
 
 /* quick init, mostrar valores guardados y cargar menu local o desde API */

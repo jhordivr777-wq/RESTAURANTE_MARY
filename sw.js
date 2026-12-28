@@ -1,5 +1,5 @@
 /* Service worker: la app funciona sin internet. Sube VERSION cuando cambies archivos. */
-const VERSION = 'pos-v15';
+const VERSION = 'pos-v21';
 const SHELL = [
   "./",
   "index.html",
@@ -15,10 +15,13 @@ const SHELL = [
   "css/sales.css",
   "css/theme.css",
   "css/bonito.css",
+  "css/oscuro.css",
+  "js/dialogo.js",
   "js/admin.js",
   "js/backup.js",
   "js/chat.js",
   "js/sync.js",
+  "js/editar.js",
   "js/aviso.js",
   "js/cierre.js",
   "js/photo.js",

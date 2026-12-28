@@ -22,6 +22,7 @@
   <link rel="stylesheet" href="css/mobile.css">
   <link rel="stylesheet" href="css/theme.css">
   <link rel="stylesheet" href="css/bonito.css">
+  <link rel="stylesheet" href="css/oscuro.css">
 </head>
 
 <body>
@@ -62,41 +63,17 @@
 
     <!-- DASHBOARD -->
     <div class="section" id="dashboardSection" data-v="resumen">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px">
-        <h3 style="margin:0">Dashboard de Ventas</h3>
-        <button onclick="toggleDashboard()" class="btn sec">Ver/Ocultar Gráficos</button>
+      <h3 style="margin:0 0 10px">📊 Resumen de ventas</h3>
+      <div class="chips" id="repChips"><button data-p="hoy">Hoy</button><button data-p="ayer">Ayer</button><button data-p="7">7 días</button><button data-p="mes">Este mes</button><button data-p="todo">Todo</button></div>
+      <div class="fechas"><label>Desde <input type="date" id="repDesde"></label><label>Hasta <input type="date" id="repHasta"></label></div>
+      <div class="kpis" id="repKpis"></div>
+      <div class="rep-grid">
+        <div class="chart-container"><h4>Ventas en el tiempo</h4><div class="lienzo"><canvas id="chartHistory"></canvas></div></div>
+        <div class="chart-container"><h4>Por categoría</h4><div class="lienzo"><canvas id="chartCategories"></canvas></div></div>
+        <div class="chart-container"><h4>🏆 Productos más vendidos</h4><div id="repTop"></div></div>
+        <div class="chart-container"><h4>Ventas registradas</h4><div id="repLista"></div></div>
       </div>
-
-      <div class="dashboard-grid">
-        <div class="stat-card">
-          <div class="label">Total Hoy</div>
-          <div id="statToday" class="value">Bs 0.00</div>
-          <div class="trend up">Hoy</div>
-        </div>
-        <div class="stat-card">
-          <div class="label">Ventas Hoy</div>
-          <div id="statCount" class="value">0</div>
-          <div class="trend up" style="background:#e0f2fe; color:#075985">Transacciones</div>
-        </div>
-        <div class="stat-card">
-          <div class="label">Producto Estrella</div>
-          <div id="statTopProd" class="value">-</div>
-          <div class="trend up" style="background:#fef3c7; color:#92400e">Más vendido</div>
-        </div>
-      </div>
-
-      <div id="dashboardCharts" style="display:block">
-        <div class="charts-grid">
-          <div class="chart-container">
-            <h4 style="margin-top:0">Ventas por Categoría</h4>
-            <canvas id="chartCategories"></canvas>
-          </div>
-          <div class="chart-container">
-            <h4 style="margin-top:0">Ventas (Últimos 7 días)</h4>
-            <canvas id="chartHistory"></canvas>
-          </div>
-        </div>
-      </div>
+      <button class="btn sec" id="repCsv">⬇ Descargar CSV</button>
     </div>
 
     <!-- CALCULADORA RÁPIDA -->
@@ -125,19 +102,6 @@
         <button id="quickSell" class="btn">Vender</button>
         
       </div>
-    </div>
-
-    <!-- reporte -->
-    <div class="section" data-v="resumen">
-      <h3 style="margin:0 0 8px 0">Reporte</h3>
-      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
-        <select id="selectDias" style="padding:8px;border-radius:8px;border:1px solid #e6e9ee">
-          <option value="7">Últimos 7 días</option>
-          <option value="30">Últimos 30 días</option>
-        </select>
-        <div id="reportInfo" style="font-weight:700;color:var(--accent)"></div>
-      </div>
-      <div id="reportTable" style="margin-top:12px"></div>
     </div>
 
     <!-- COMANDAS ABIERTAS -->
@@ -397,9 +361,11 @@
   <script src="js/admin.js"></script>
   <script src="js/backup.js"></script>
   <script src="js/expenses.js"></script>
+  <script src="js/dialogo.js"></script>
   <script src="js/aviso.js"></script>
   <script src="js/sync.js"></script>
   <script src="js/cierre.js"></script>
+  <script src="js/editar.js"></script>
   <script src="js/nav.js"></script>
   <script src="js/pwa.js"></script>
   <script src="js/main.js"></script>
@@ -410,6 +376,7 @@
   </div>
   <aside id="chat" class="chat is-hidden" aria-label="Chat del equipo">
     <header><strong>Chat del equipo</strong> <small id="chatState">Sin conectar</small>
+      <button type="button" class="btn sec" onclick="probarAviso()" title="Probar sonido">🔔</button>
       <button id="chatCfg" class="btn sec">⚙</button><button id="chatClose" class="btn sec">✕</button></header>
     <div id="chatSetup">
       <input id="chatName" placeholder="Tu nombre">
